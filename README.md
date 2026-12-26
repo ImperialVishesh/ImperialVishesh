@@ -25,7 +25,8 @@
 - 🔭 I’m currently working as a **Junior Software Engineer** at [Vigocare](https://www.vigocare.com/), building mobile apps in **Kotlin, Jetpack Compose, and Flutter**.
 - 🚀 I enjoy building full-stack web platforms and native Android experiences using **Kotlin, Jetpack Compose, Flutter, Next.js, TypeScript, Supabase, and MongoDB**.
 - 🛠️ Creator of [Nibha Raj Art](https://nibharajart.vercel.app/) — a full-stack fine-art gallery & private studio CMS, and **Love Me** — an interactive Android app in Kotlin & Jetpack Compose.
-- 🏆 Honored with the **Rising Star Award** at Vigocare and **Smart India Hackathon 2022 Winner** (IIT Dhanbad, EPFO).
+- ⭐ Honored with the **Rising Star Award** at Vigocare.
+- 🏆 **Smart India Hackathon 2022 Winner** (IIT Dhanbad, EPFO).
 - 💬 Ask me about **Android, Kotlin, Jetpack Compose, Flutter, BLE, gRPC, or Next.js Full-Stack Engineering**.
 
 ---
