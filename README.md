@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <img src="./profile/cards/06-contributions.svg" width="100%" alt="Contribution graph" />
+  <img src="./profile/cards/06-contributions.svg" width="100%" alt="Contribution graph — Contribution Tetris" />
 </p>
 
 <p align="center">

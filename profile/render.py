@@ -444,49 +444,136 @@ def render_streak(stats):
 
 
 def render_contributions(stats):
-    w, h = 960, 198
+    """Contribution Tetris — a gantry crane drops every day into place, then clears the line."""
+    W, H = 1280, 470
     weeks = stats["weeks"]
-    parts = [
-        card_frame(w, h, "Contribution Graph", f'{stats["total"]} contributions in the last year', uid="cgr"),
-        f'<line x1="30" y1="62" x2="{w-30}" y2="62" stroke="{LINE_SOFT}"/>',
-    ]
-    cell, gap = 12, 4
-    start_x = 30
-    start_y = 78
-    # Fit up to 56 weeks cleanly
-    if not weeks:
-        # fallback empty grid
-        weeks = [{"contributionDays": [{"date": "", "contributionCount": 0} for _ in range(7)]} for _ in range(53)]
-    weeks = weeks[-56:]
-    for wi, week in enumerate(weeks):
-        x = start_x + wi * (cell + gap)
-        delay = f"{(wi % 20) * 0.03:.2f}s"
-        for di, day in enumerate(week["contributionDays"]):
-            c = day["contributionCount"]
-            if c == 0:
-                fill = HEAT[0]
-            elif c == 1:
-                fill = HEAT[1]
-            elif c <= 3:
-                fill = HEAT[2]
-            elif c <= 6:
-                fill = HEAT[3]
-            elif c <= 10:
-                fill = HEAT[4]
-            else:
-                fill = HEAT[5]
-            y = start_y + di * (cell + gap)
-            parts.append(
-                f'<rect class="fade" style="animation-delay:{delay}" x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{fill}"/>'
+    days = [(d["date"], d["contributionCount"]) for w in weeks for d in w["contributionDays"]]
+    if not days:
+        today = dt.date.today()
+        days = [((today - dt.timedelta(days=370 - i)).isoformat(), 0) for i in range(371)]
+    days = days[-371:]
+
+    first = dt.date.fromisoformat(days[0][0])
+    pad = (first.weekday() + 1) % 7
+    nz = sorted(c for _, c in days if c > 0)
+    q = [nz[min(len(nz) - 1, int(len(nz) * p))] for p in (0.25, 0.5, 0.75, 0.93)] if nz else [1, 2, 3, 4]
+    lvl = lambda c: 0 if c == 0 else 1 + sum(c > t for t in q)
+
+    cs, gap = 17, 4
+    ncols = (pad + len(days) + 6) // 7
+    gx = round((W - ncols * (cs + gap) + gap) / 2)
+    gy, D, step = 184, 16, 0.045
+    MN = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+    cells, mask, labels, last_m = "", "", "", None
+    busiest = max(range(len(days)), key=lambda i: days[i][1])
+    bxy = None
+
+    for i, (ds, c) in enumerate(days):
+        idx = i + pad
+        col, row = idx // 7, idx % 7
+        x, y = gx + col * (cs + gap), gy + row * (cs + gap)
+        d = dt.date.fromisoformat(ds)
+        if d.day <= 7 and d.month != last_m:
+            labels += f'<text x="{x}" y="{gy - 12}" class="m" font-size="12" fill="{MUTED}">{MN[d.month - 1]}</text>'
+            last_m = d.month
+        cells += (
+            f'<rect class="c" x="{x}" y="{y}" width="{cs}" height="{cs}" rx="4" '
+            f'fill="{HEAT[lvl(c)]}" style="animation-delay:{col * step + (6 - row) * 0.05:.2f}s"/>'
+        )
+        mask += f'<rect x="{x}" y="{y}" width="{cs}" height="{cs}" rx="4"/>'
+        if i == busiest:
+            bxy = (x + cs / 2, y + cs)
+        if i == len(days) - 1:
+            cells += (
+                f'<rect x="{x - 2}" y="{y - 2}" width="{cs + 4}" height="{cs + 4}" '
+                f'rx="5" stroke="{TEXT}" stroke-width="1.5" class="breathe"/>'
             )
-    # Legend
-    lx = w - 150
-    ly = h - 18
-    parts.append(f'<text x="{lx-8}" y="{ly+4}" text-anchor="end" class="m" font-size="9.5" fill="{DIM}">Less</text>')
-    for i, col in enumerate(HEAT):
-        parts.append(f'<rect x="{lx + i*14}" y="{ly-5}" width="10" height="10" rx="2" fill="{col}"/>')
-    parts.append(f'<text x="{lx + len(HEAT)*14 + 4}" y="{ly+4}" class="m" font-size="9.5" fill="{DIM}">More</text>')
-    save_svg("06-contributions.svg", w, h, "".join(parts))
+
+    for k, lab in [(1, "Mon"), (3, "Wed"), (5, "Fri")]:
+        labels += (
+            f'<text x="{gx - 12}" y="{gy + k * (cs + gap) + 13}" text-anchor="end" '
+            f'class="m" font-size="11" fill="{DIM}">{lab}</text>'
+        )
+
+    gh, gw = 7 * (cs + gap), ncols * (cs + gap)
+    ry = 92
+
+    # Gantry crane: rail, supports, trolley, cable, claw, and held block
+    crane = (
+        f'<rect x="{gx - 30}" y="{ry - 3}" width="{gw + 60}" height="6" rx="3" fill="{ELEVATED}" stroke="{LINE}"/>'
+        + "".join(
+            f'<rect x="{gx - 30 + k * 40}" y="{ry - 1}" width="18" height="2" fill="{LINE}"/>'
+            for k in range(int((gw + 60) / 40))
+        )
+        + f'<rect x="{gx - 38}" y="{ry - 10}" width="12" height="{gy + gh - ry + 10}" rx="3" fill="{ELEVATED}" stroke="{LINE}"/>'
+          f'<rect x="{gx + gw + 26}" y="{ry - 10}" width="12" height="{gy + gh - ry + 10}" rx="3" fill="{ELEVATED}" stroke="{LINE}"/>'
+          f'<g class="trolley">'
+          f'<rect x="{gx - 14}" y="{ry - 12}" width="46" height="18" rx="5" fill="{AMBER}"/>'
+          f'<circle cx="{gx - 4}" cy="{ry + 6}" r="4" fill="{BG}"/>'
+          f'<circle cx="{gx + 22}" cy="{ry + 6}" r="4" fill="{BG}"/>'
+          f'<rect x="{gx - 6}" y="{ry - 8}" width="30" height="5" rx="2" fill="{BG}" opacity="0.25"/>'
+          f'<g class="cable">'
+          f'<path d="M{gx + 9} {ry + 6}V{ry + 34}" stroke="{MUTED}" stroke-width="2"/>'
+          f'<path d="M{gx + 9} {ry + 34}l-10 8v8M{gx + 9} {ry + 34}l10 8v8" stroke="{ACCENT}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" class="claw"/>'
+          f'<rect x="{gx + 1}" y="{ry + 40}" width="16" height="16" rx="4" fill="{ACCENT_SOFT}" class="held"/>'
+          f'</g>'
+          f'<circle cx="{gx + 9}" cy="{ry - 3}" r="3" fill="{ROSE}" class="blink"/>'
+          f'</g>'
+    )
+
+    sweep = (
+        f'<defs>'
+        f'<mask id="cm"><g fill="#fff">{mask}</g></mask>'
+        f'<linearGradient id="sw" x1="0" x2="1">'
+        f'<stop offset="0" stop-color="#d1fae5" stop-opacity="0"/>'
+        f'<stop offset="0.5" stop-color="#d1fae5" stop-opacity="0.8"/>'
+        f'<stop offset="1" stop-color="#d1fae5" stop-opacity="0"/>'
+        f'</linearGradient>'
+        f'</defs>'
+        f'<g mask="url(#cm)"><rect class="sweep" x="{gx - 160}" y="{gy}" width="160" height="{gh}" fill="url(#sw)"/></g>'
+    )
+
+    call = ""
+    if bxy and days[busiest][1] > 0:
+        bx, by = bxy
+        bdate = dt.date.fromisoformat(days[busiest][0]).strftime("%b %d, %Y")
+        lab = f'{days[busiest][1]} contributions on {bdate}'
+        lw = round(len(lab) * 7.6 + 24)
+        lx = min(max(bx - lw / 2, 30), W - 30 - lw)
+        ty = gy + gh + 16
+        call = (
+            f'<g class="tip">'
+            f'<path d="M{bx:.0f} {by + 2:.0f}V{ty}" stroke="{TEXT}" stroke-width="1.2" stroke-dasharray="2 3"/>'
+            f'<rect x="{lx:.0f}" y="{ty}" width="{lw:.0f}" height="28" rx="8" fill="{TEXT}"/>'
+            f'<text x="{lx + 12:.0f}" y="{ty + 18}" class="m" font-size="12" fill="{BG}">{esc(lab)}</text>'
+            f'</g>'
+        )
+
+    body = card_frame(W, H, f'{stats["total"]:,} contributions in the last year', "CONTRIBUTION TETRIS", uid="cgr")
+    body += crane + labels + cells + sweep + call
+
+    lx = W - 32 - 6 * 21 - 82
+    body += f'<text x="{lx}" y="{H - 26}" class="m" font-size="12" fill="{DIM}">Less</text>'
+    for k in range(6):
+        body += f'<rect x="{lx + 40 + k * 21}" y="{H - 39}" width="16" height="16" rx="4" fill="{HEAT[k]}"/>'
+    body += f'<text x="{lx + 46 + 6 * 21}" y="{H - 26}" class="m" font-size="12" fill="{DIM}">More</text>'
+    body += f'<text x="32" y="{H - 26}" class="m" font-size="12" fill="{DIM}">the crane drops every day into place, then the year clears like a finished line</text>'
+
+    t_end = ncols * step / D * 100
+    extra_css = (
+        f'.c{{transform-box:fill-box;transform-origin:center;animation:drop {D}s cubic-bezier(.3,.6,.4,1) infinite}}'
+        f'@keyframes drop{{0%{{transform:translateY(-110px);opacity:0}}2%{{opacity:1}}6%{{transform:translateY(0)}}7.5%{{transform:translateY(-5px)}}9%{{transform:translateY(0)}}'
+        f'85%{{transform:none;opacity:1}}87%{{transform:scale(1.3);opacity:1}}91%,100%{{transform:scale(0);opacity:0}}}}'
+        f'.trolley{{animation:trolley {D}s linear infinite}}'
+        f'@keyframes trolley{{0%{{transform:translateX(0)}}{t_end:.2f}%,84%{{transform:translateX({gw - cs}px)}}96%,100%{{transform:translateX(0)}}}}'
+        f'.held{{animation:held .72s steps(1) infinite}}@keyframes held{{50%{{opacity:0}}}}'
+        f'.claw{{transform-box:fill-box;transform-origin:top;animation:claw .72s ease-in-out infinite}}@keyframes claw{{50%{{transform:scaleX(1.35)}}}}'
+        f'.sweep{{animation:sweep 5s 3s linear infinite}}@keyframes sweep{{from{{transform:translateX(0)}}to{{transform:translateX({gw + 320}px)}}}}'
+        f'.tip{{animation:tip {D}s infinite}}@keyframes tip{{0%,22%{{opacity:0}}27%,82%{{opacity:1}}86%,100%{{opacity:0}}}}'
+        f'.breathe{{animation:breathe 2.4s ease-in-out infinite}}@keyframes breathe{{50%{{opacity:.35}}}}'
+    )
+    save_svg("06-contributions.svg", W, H, body, extra_css=extra_css)
 
 
 def render_project_card(filename, title, subtitle, desc1, desc2, stack, tag, accent, uid):
