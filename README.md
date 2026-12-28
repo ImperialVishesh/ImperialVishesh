@@ -1,86 +1,53 @@
-<div align="center">
-  <img src="https://media.giphy.com/media/M9gbBd9nbDrOTu1Mqx/giphy.gif" width="100"/>
-</div>
+<p align="center">
+  <img src="./profile/cards/01-header.svg" width="100%" alt="Vishesh Anand — Junior Software Engineer @ Vigocare" />
+</p>
 
-<div align="center">
-  <a href="https://github.com/ImperialVishesh">
-    <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=600&size=26&pause=1000&color=F75C7E&center=true&vCenter=true&width=540&lines=Hi+there!+I'm+Vishesh+Anand+%F0%9F%91%8B;Junior+Software+Engineer+%40+Vigocare;Kotlin%2C+Jetpack+Compose+%26+Flutter;Full-Stack+Web+%26+BLE+Systems" alt="Typing SVG" />
-  </a>
-  <br/>
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=ImperialVishesh&label=PROFILE%20VIEWS&color=34d399&style=flat-square" alt="Profile views" />
+</p>
 
-  <a href="https://www.linkedin.com/in/thevisheshanand/">
-    <img src="https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white" alt="LinkedIn"/>
-  </a>
-  <a href="https://leetcode.com/u/Vishesh_Anand/">
-    <img src="https://img.shields.io/badge/LeetCode-FFA116?logo=leetcode&logoColor=black" alt="LeetCode"/>
-  </a>
-  <a href="https://nibharajart.vercel.app/">
-    <img src="https://img.shields.io/badge/Featured_Project-000000?style=flat&logo=vercel&logoColor=white" alt="Nibha Raj Art"/>
-  </a>
-</div>
+<p align="center">
+  <img src="./profile/cards/02-about.svg" width="100%" alt="About me, written as code" />
+</p>
 
----
+<p align="center">
+  <img src="./profile/cards/03-stack.svg" width="100%" alt="Tech stack" />
+</p>
 
-### 💫 About Me
-- 🔭 I’m currently working as a **Junior Software Engineer** at [Vigocare](https://www.vigocare.com/), building mobile apps in **Kotlin, Jetpack Compose, and Flutter**.
-- 🚀 I enjoy building full-stack web platforms and native Android experiences using **Kotlin, Jetpack Compose, Flutter, Next.js, TypeScript, Supabase, and MongoDB**.
-- 🛠️ Creator of [Nibha Raj Art](https://nibharajart.vercel.app/) — a full-stack fine-art gallery & private studio CMS, and **Love Me** — an interactive Android app in Kotlin & Jetpack Compose.
-- ⭐ Honored with the **Rising Star Award** at Vigocare.
-- 🏆 **Smart India Hackathon 2022 Winner** (IIT Dhanbad, EPFO).
-- 💬 Ask me about **Android, Kotlin, Jetpack Compose, Flutter, BLE, gRPC, or Next.js Full-Stack Engineering**.
+<p align="center">
+  <img src="./profile/cards/04-stats.svg" width="49%" alt="GitHub stats" />
+  <img src="./profile/cards/04-languages.svg" width="49%" alt="Top languages" />
+</p>
 
----
+<p align="center">
+  <img src="./profile/cards/05-streak.svg" width="100%" alt="Contribution streak" />
+</p>
 
-### 🚀 Featured Projects
-| Project | Description | Tech Stack | Links |
-|---------|-------------|------------|-------|
-| **[Nibha Raj Art](https://nibharajart.vercel.app/)** | Full-stack fine-art portfolio & studio CMS with exhibition wall, DSLR viewer, Recharts analytics, likes, and WebP image proxy. | Next.js, React, TypeScript, Tailwind CSS, Supabase, MongoDB, Vercel | [Live](https://nibharajart.vercel.app/) · [GitHub](https://github.com/ImperialVishesh/NibhaRajArt) |
-| **Love Me** | Native Android app with a 4-tier reactive state engine, scratch-card game, physics spinner wheel, and TTS/haptic cues. | Kotlin, Jetpack Compose, Android Studio | Mobile App |
+<p align="center">
+  <img src="./profile/cards/06-contributions.svg" width="100%" alt="Contribution graph" />
+</p>
 
----
+<p align="center">
+  <a href="https://nibharajart.vercel.app/"><img src="./profile/cards/08-project-1.svg" width="49%" alt="Nibha Raj Art" /></a>
+  <img src="./profile/cards/08-project-2.svg" width="49%" alt="Love Me" />
+  <a href="https://github.com/ImperialVishesh/Mellow-Tools"><img src="./profile/cards/08-project-3.svg" width="49%" alt="Mellow Tools" /></a>
+  <a href="https://github.com/ImperialVishesh/vishesh-portfolio"><img src="./profile/cards/08-project-4.svg" width="49%" alt="Vishesh Portfolio" /></a>
+</p>
 
-### 💻 Tech Stack
+<p align="center">
+  <img src="./profile/cards/09-achievements.svg" width="100%" alt="Achievements and recognition" />
+</p>
 
-**📱 Mobile & Android Development**
+<p align="center">
+  <a href="mailto:vishrshanand1234@gmail.com"><img src="./profile/cards/10-link-1-email.svg" width="19%" alt="Email" /></a>
+  <a href="https://www.linkedin.com/in/thevisheshanand/"><img src="./profile/cards/10-link-2-linkedin.svg" width="19%" alt="LinkedIn" /></a>
+  <a href="https://github.com/ImperialVishesh"><img src="./profile/cards/10-link-3-github.svg" width="19%" alt="GitHub" /></a>
+  <a href="https://leetcode.com/u/Vishesh_Anand/"><img src="./profile/cards/10-link-4-leetcode.svg" width="19%" alt="LeetCode" /></a>
+  <a href="https://nibharajart.vercel.app/"><img src="./profile/cards/10-link-5-nibharaj.svg" width="19%" alt="Nibha Raj Art" /></a>
+</p>
 
-![Kotlin](https://img.shields.io/badge/kotlin-%237F52FF.svg?style=for-the-badge&logo=kotlin&logoColor=white) ![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white) ![Android](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white) ![Flutter](https://img.shields.io/badge/Flutter-%2302569B.svg?style=for-the-badge&logo=Flutter&logoColor=white) ![Dart](https://img.shields.io/badge/dart-%230175C2.svg?style=for-the-badge&logo=dart&logoColor=white) ![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white)
+<p align="center">
+  <img src="./profile/cards/11-footer.svg" width="100%" alt="Thanks for stopping by" />
+</p>
 
-**🌐 Frontend & Full Stack**
-
-![Next JS](https://img.shields.io/badge/Next-black?style=for-the-badge&logo=next.js&logoColor=white) ![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white) ![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)
-
-**⚙️ Backend, Databases & Cloud**
-
-![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white) ![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white) ![Firebase](https://img.shields.io/badge/firebase-%23039BE5.svg?style=for-the-badge&logo=firebase&logoColor=white) ![gRPC](https://img.shields.io/badge/gRPC-244c5a?style=for-the-badge&logo=grpc&logoColor=white) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-%234285F4.svg?style=for-the-badge&logo=google-cloud&logoColor=white)
-
-**🛠 Tools & Platforms**
-
-![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/github%20actions-%232671E5.svg?style=for-the-badge&logo=githubactions&logoColor=white) ![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white) ![Android Studio](https://img.shields.io/badge/Android%20Studio-3DDC84.svg?style=for-the-badge&logo=android-studio&logoColor=white) ![VS Code](https://img.shields.io/badge/VS%20Code-007ACC.svg?style=for-the-badge&logo=visual-studio-code&logoColor=white) ![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white) ![Figma](https://img.shields.io/badge/figma-%23F24E1E.svg?style=for-the-badge&logo=figma&logoColor=white) ![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white)
-
----
-
-# 📊 GitHub Stats:
-
-![](https://github-readme-stats.vercel.app/api?username=ImperialVishesh&theme=radical&hide_border=true&include_all_commits=true&count_private=true)<br/>
-![](https://github-readme-streak-stats.herokuapp.com/?user=ImperialVishesh&theme=radical&hide_border=true)<br/>
-![](https://github-stats-extended.vercel.app/api/top-langs/?username=ImperialVishesh&theme=radical&hide_border=true&include_all_commits=true&count_private=true&layout=compact)
-
-## 🏆 GitHub Trophies
-
-![](https://github-trophies.devomb.com/?username=ImperialVishesh&theme=radical&no-frame=true&no-bg=false&margin-w=4)
-
-### 🔝 Top Contributed Repo
-
-![GitHub Contribution Card](https://github-contribution-card.vercel.app/api?username=ImperialVishesh&theme=vue&order_by=contributions&limit=5&hide_contributor_rank=false&combine_all_yearly_contributions=true)
-
-### 🧑‍💻 LeetCode Stats
-
-![](https://leetcard.jacoblin.cool/Vishesh_Anand?theme=radical&font=baloo&ext=activity)
-
-### ✍️ Random Dev Quote
-
-![](https://quotes-github-readme.vercel.app/api?type=vertical&theme=radical)
-
----
-
-[![Profile Views](https://komarev.com/ghpvc/?username=ImperialVishesh&style=flat-square&color=brightgreen)](https://komarev.com/ghpvc/?username=ImperialVishesh)
+<!-- Every card is an animated SVG rendered by profile/render.py and refreshed daily by .github/workflows/profile-cards.yml -->
