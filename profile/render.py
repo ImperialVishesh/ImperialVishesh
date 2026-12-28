@@ -430,7 +430,7 @@ def about(avatar_src):
         ("in", "Tech you reach for?"),
         ("out", "Kotlin · Compose · Flutter · Next.js · JS · TS · Supabase · MongoDB"),
         ("in", "Any proud projects?"),
-        ("out", "Nibha Raj Art, Love Me & Mellow Tools — plus SIH '22 Winner & Rising Star!"),
+        ("out", "Nibha Raj Art & Love Me — plus SIH '22 Winner & Rising Star!"),
     ]
     D = 22
     av = (
