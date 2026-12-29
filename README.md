@@ -1,49 +1,58 @@
 <p align="center">
-  <img src="./profile/cards/01-header.svg" width="100%" alt="Vishesh Anand — Junior Software Engineer @ Vigocare" />
+  <img src="./profile/cards/01-header.svg" width="100%" alt="Vishesh Anand — Junior Software Engineer @ Vigocare (BGMI / PUBG Theme)" />
 </p>
 
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=ImperialVishesh&label=PROFILE%20VIEWS&color=FF8A3D&style=flat-square" alt="Profile views" />
+  <img src="https://komarev.com/ghpvc/?username=ImperialVishesh&label=PROFILE%20VIEWS&color=F5B700&style=flat-square" alt="Profile views" />
 </p>
 
 <p align="center">
-  <img src="./profile/cards/02-about.svg" width="100%" alt="About me, as a live chat" />
+  <img src="./profile/cards/02-about.svg" width="100%" alt="About me — Squad lobby chat" />
 </p>
 
 <p align="center">
-  <img src="./profile/cards/03-stack.svg" width="100%" alt="Tech stack on spinning 3D rings" />
+  <img src="./profile/cards/03-stack.svg" width="100%" alt="Tech stack — Airdrop loadout" />
 </p>
 
 <p align="center">
-  <img src="./profile/cards/04-stats.svg" width="49%" alt="GitHub stats in 3D" />
+  <img src="./profile/cards/04-stats.svg" width="49%" alt="Career stats in 3D" />
   <img src="./profile/cards/04-languages.svg" width="49%" alt="Most used languages" />
 </p>
 
 <p align="center">
-  <img src="./profile/cards/05-streak.svg" width="100%" alt="Contribution streak" />
+  <img src="./profile/cards/05-streak.svg" width="100%" alt="Survival streak" />
 </p>
 
 <p align="center">
-  <img src="./profile/cards/06-contributions.svg" width="100%" alt="Contribution graph — Contribution Tetris" />
+  <img src="./profile/cards/06-contributions.svg" width="100%" alt="Airdrop Tetris — Georgopol crane contribution graph" />
 </p>
 
 <p align="center">
-  <img src="./profile/cards/07-activity.svg" width="100%" alt="Contribution activity, last 60 days" />
+  <img src="./profile/cards/07-activity.svg" width="100%" alt="Safe zone activity — last 60 days" />
 </p>
 
 <p align="center">
-  <img src="./profile/cards/08-trophies.svg" width="100%" alt="GitHub trophies" />
+  <img src="./profile/cards/08-trophies.svg" width="100%" alt="Trophy cabinet" />
 </p>
 
 <p align="center">
-  <img src="./profile/cards/09-achievements.svg" width="100%" alt="Achievements and recognition" />
+  <img src="./profile/cards/09-achievements.svg" width="100%" alt="Achievements and medals" />
 </p>
 
 <p align="center">
-  <a href="https://nibharajart.vercel.app/"><img src="./profile/cards/11-repo-1.svg" width="49%" alt="Nibha Raj Art" /></a>
-  <img src="./profile/cards/11-repo-2.svg" width="49%" alt="Love Me" />
-  <a href="https://github.com/ImperialVishesh/Mellow-Tools"><img src="./profile/cards/11-repo-3.svg" width="49%" alt="Mellow Tools" /></a>
-  <a href="https://github.com/ImperialVishesh/vishesh-portfolio"><img src="./profile/cards/11-repo-4.svg" width="49%" alt="Vishesh Portfolio" /></a>
+  <a href="https://nibharajart.vercel.app/"><img src="./profile/cards/11-repo-1.svg" width="100%" alt="Nibha Raj Art — Erangel map banner" /></a>
+</p>
+
+<p align="center">
+  <img src="./profile/cards/11-repo-2.svg" width="100%" alt="Love Me — Miramar map banner" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/ImperialVishesh/Mellow-Tools"><img src="./profile/cards/11-repo-3.svg" width="100%" alt="Mellow Tools — Sanhok map banner" /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ImperialVishesh/vishesh-portfolio"><img src="./profile/cards/11-repo-4.svg" width="100%" alt="Vishesh Portfolio — Vikendi map banner" /></a>
 </p>
 
 <p align="center">
@@ -55,7 +64,7 @@
 </p>
 
 <p align="center">
-  <img src="./profile/cards/12-footer.svg" width="100%" alt="Thanks for stopping by" />
+  <img src="./profile/cards/12-footer.svg" width="100%" alt="Winner Winner Chicken Dinner" />
 </p>
 
-<!-- Every card is an animated SVG drawn by profile/render.py -->
+<!-- Every card is an animated SVG rendered by profile/render.py -->
